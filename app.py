@@ -248,9 +248,12 @@ def search(query, torznab_cats, limit, offset):
     return items, total
 
 
-def item_xml(item):
+def item_xml(item, extra_cats=()):
     view_url = f"{NYAA}/view/{item['id']}"
     cats = NYAA_PREFIX_CATS.get(item["nyaa_cat"].split("_")[0], [5000])
+    for c in extra_cats:
+        if c not in cats:
+            cats.append(c)
     attrs = [("category", str(c)) for c in cats]
     attrs += [
         ("size", str(item["size"])),
@@ -276,8 +279,8 @@ def item_xml(item):
     </item>"""
 
 
-def feed_xml(items, offset, total):
-    body = "\n".join(item_xml(i) for i in items)
+def feed_xml(items, offset, total, extra_cats=()):
+    body = "\n".join(item_xml(i, extra_cats) for i in items)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:torznab="http://torznab.com/schemas/2015/feed" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -350,7 +353,11 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:
             self._send(error_xml(900, f"nyaa fetch failed: {exc}"))
             return
-        self._send(feed_xml(items, offset, total))
+        # Nyaa categories don't distinguish movies, so under a movie search
+        # tag items with the requested context (the *arr apps validate that
+        # returned items carry a configured category).
+        extra = [2000] if any(2000 <= c < 3000 for c in cats) else []
+        self._send(feed_xml(items, offset, total, extra))
 
 
 def main():

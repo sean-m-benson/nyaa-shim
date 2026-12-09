@@ -71,6 +71,18 @@ class FeedXmlTest(unittest.TestCase):
         self.assertIn('offset="0" total="200"', xml)
         self.assertIn('name="peers" value="4"', xml)
         self.assertIn('name="category" value="5070"', xml)
+        self.assertNotIn('name="category" value="2000"', xml)
+
+    def test_item_xml_extra_cats(self):
+        item = {
+            "id": "42", "title": "T", "nyaa_cat": "1_2",
+            "size": 100, "timestamp": 1700000000, "seeders": 3,
+            "leechers": 1, "downloads": 9,
+            "download_url": "https://nyaa.si/download/42.torrent",
+            "magnet": "", "infohash": "",
+        }
+        xml = app.feed_xml([item], 0, 200, extra_cats=[2000])
+        self.assertIn('name="category" value="2000"', xml)
 
 
 if __name__ == "__main__":
