@@ -47,7 +47,18 @@ CAPS_XML = """<?xml version="1.0" encoding="UTF-8"?>
     <movie-search available="yes" supportedParams="q"/>
   </searching>
   <categories>
-    <category id="2000" name="Movies"/>
+    <category id="2000" name="Movies">
+      <subcat id="2010" name="Movies/Foreign"/>
+      <subcat id="2020" name="Movies/Other"/>
+      <subcat id="2030" name="Movies/SD"/>
+      <subcat id="2040" name="Movies/HD"/>
+      <subcat id="2045" name="Movies/UHD"/>
+      <subcat id="2050" name="Movies/BluRay"/>
+      <subcat id="2060" name="Movies/3D"/>
+      <subcat id="2070" name="Movies/DVD"/>
+      <subcat id="2080" name="Movies/WEB-DL"/>
+      <subcat id="2090" name="Movies/x265"/>
+    </category>
     <category id="3000" name="Audio"/>
     <category id="4000" name="PC"/>
     <category id="5000" name="TV">
