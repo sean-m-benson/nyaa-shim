@@ -28,4 +28,5 @@ jobs:
             ghcr.io/sean-m-benson/nyaa-shim:latest
             ghcr.io/sean-m-benson/nyaa-shim:sha-${{ github.sha }}
       - name: Show digest
-        run: echo "image digest: ${{ steps.build.outputs.digest }}"
+        run: |
+          echo "image digest: ${{ steps.build.outputs.digest }}"
